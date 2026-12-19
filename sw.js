@@ -8,11 +8,11 @@ const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-32.png'
+  './/cbt-mi-kedungboto/icons/icon-192.png',
+  './/cbt-mi-kedungboto/icons/icon-512.png',
+  './/cbt-mi-kedungboto/icons/icon-maskable-512.png',
+  './/cbt-mi-kedungboto/icons/apple-touch-icon.png',
+  './/cbt-mi-kedungboto/icons/favicon-32.png'
 ];
 const CDN_HOSTS = new Set([
   'fonts.googleapis.com',
