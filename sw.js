@@ -1,18 +1,18 @@
 /* CBT Pro AsyariChie service worker.
    Hanya app shell + aset CDN statis yang di-cache.
    Respons Supabase/RPC, token, jawaban, dan data siswa TIDAK pernah di-cache. */
-const CACHE_VERSION = 'cbt-game-tka-v17-profil-pengguna-20261219';
+const CACHE_VERSION = 'cbt-game-tka-v17-profil-pengguna-rename-20261219';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './/cbt-mi-kedungboto/icons/icon-192.png',
-  './/cbt-mi-kedungboto/icons/icon-512.png',
-  './/cbt-mi-kedungboto/icons/icon-maskable-512.png',
-  './/cbt-mi-kedungboto/icons/apple-touch-icon.png',
-  './/cbt-mi-kedungboto/icons/favicon-32.png'
+  '/cbt-mi-kedungboto-dummy/icons/icon-192.png',
+  '/cbt-mi-kedungboto-dummy/icons/icon-512.png',
+  '/cbt-mi-kedungboto-dummy/icons/icon-maskable-512.png',
+  '/cbt-mi-kedungboto-dummy/icons/apple-touch-icon.png',
+  '/cbt-mi-kedungboto-dummy/icons/favicon-32.png'
 ];
 const CDN_HOSTS = new Set([
   'fonts.googleapis.com',
