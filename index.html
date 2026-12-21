@@ -4570,8 +4570,8 @@
 
     /* ================= KONFIGURASI SUPABASE (WAJIB DIISI SEBELUM UPLOAD KE GITHUB) ================= */
     const SUPABASE_CONFIG = {
-      url: 'https://nnyvbofqcllogykmrqwo.supabase.co',      // Ganti dengan Project URL Supabase Anda
-      anonKey: 'sb_publishable_efuJRsEEdg7Z98wG8Ca7xQ_-6ln6D32',       // Ganti dengan anon public key Supabase Anda
+      url: 'https://ppiaekejfylxtttdeqxl.supabase.co',      // Ganti dengan Project URL Supabase Anda
+      anonKey: 'sb_publishable_1eqydemInXHK_36avGfGUg_Io__yMbK',       // Ganti dengan anon public key Supabase Anda
       bucket: 'cbt-assets'
     };
 
@@ -19420,8 +19420,8 @@
       if (undoBtn) undoBtn.disabled = !raporState.gradebook || !katrolOn;
       if (actions) {
         actions.innerHTML = !raporState.gradebook ? '' : sent
-          ? '<button type="button" class="btn btn-warning" onclick="raporSetStatus(\'DRAFT\')"><i class="fa-solid fa-rotate-left"></i> Tarik Kembali (Jadi Draft)</button>'
-          : '<button type="button" class="btn btn-success" onclick="raporSetStatus(\'SENT\')"><i class="fa-solid fa-paper-plane"></i> Kirim ke Wali Kelas</button>';
+          ? '<button type="button" class="btn btn-warning" onclick="raporSetGradebookStatus(\'DRAFT\')"><i class="fa-solid fa-rotate-left"></i> Tarik Kembali (Jadi Draft)</button>'
+          : '<button type="button" class="btn btn-success" onclick="raporSetGradebookStatus(\'SENT\')"><i class="fa-solid fa-paper-plane"></i> Kirim ke Wali Kelas</button>';
       }
     }
 
@@ -19799,7 +19799,8 @@
       } catch (err) { hideLoading(); showToast(err.message || 'Nilai gagal disimpan.', 'error'); }
     }
 
-    async function raporSetStatus(status) {
+    async function raporSetGradebookStatus(status) {
+      if (status !== 'SENT' && status !== 'DRAFT') return;
       if (!raporState.gradebook) { showToast('Pilih kelas dan mata pelajaran terlebih dahulu.', 'warning'); return; }
       if (raporGradebookDirty()) {
         showToast('Ada nilai belum disimpan. Tekan Simpan Semua Nilai dulu sebelum ' +
